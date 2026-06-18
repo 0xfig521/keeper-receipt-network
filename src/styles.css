@@ -1,0 +1,99 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap");
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --color-keeper-50: #f0f7ff;
+  --color-keeper-100: #e0effe;
+  --color-keeper-200: #baddfd;
+  --color-keeper-300: #7dc2fb;
+  --color-keeper-400: #38a3f5;
+  --color-keeper-500: #0e88e8;
+  --color-keeper-600: #016bc5;
+  --color-keeper-700: #02559f;
+  --color-keeper-800: #074883;
+  --color-keeper-900: #0b3d6d;
+  --color-keeper-950: #07264a;
+  --color-emerald-50: #ecfdf5;
+  --color-emerald-500: #10b981;
+  --color-amber-500: #f59e0b;
+  --color-red-500: #ef4444;
+}
+
+:root {
+  --keeper-bg-base: #f8fafc;
+  --keeper-surface: rgba(255, 255, 255, 0.85);
+  --keeper-surface-strong: rgba(255, 255, 255, 0.95);
+  --keeper-line: rgba(15, 23, 42, 0.1);
+  --keeper-text: #0f172a;
+  --keeper-text-soft: #475569;
+  --keeper-inset-glint: rgba(255, 255, 255, 0.9);
+}
+
+:root[data-theme="dark"] {
+  --keeper-bg-base: #0b1120;
+  --keeper-surface: rgba(15, 23, 42, 0.7);
+  --keeper-surface-strong: rgba(15, 23, 42, 0.85);
+  --keeper-line: rgba(148, 163, 184, 0.15);
+  --keeper-text: #e2e8f0;
+  --keeper-text-soft: #94a3b8;
+  --keeper-inset-glint: rgba(148, 163, 184, 0.08);
+}
+
+* { box-sizing: border-box; }
+
+html, body, #app { min-height: 100%; }
+
+body {
+  margin: 0;
+  color: var(--keeper-text);
+  font-family: var(--font-sans);
+  background-color: var(--keeper-bg-base);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.page-wrap {
+  width: min(1200px, calc(100% - 2rem));
+  margin-inline: auto;
+}
+
+.glass-panel {
+  border: 1px solid var(--keeper-line);
+  background: linear-gradient(165deg, var(--keeper-surface-strong), var(--keeper-surface));
+  box-shadow: 0 1px 0 var(--keeper-inset-glint) inset, 0 4px 16px rgba(0,0,0,0.04);
+  backdrop-filter: blur(8px);
+  border-radius: 1rem;
+}
+
+.keeper-header {
+  border-bottom: 1px solid var(--keeper-line);
+  background: rgba(255,255,255,0.8);
+  backdrop-filter: blur(12px);
+}
+
+:root[data-theme="dark"] .keeper-header {
+  background: rgba(11, 17, 32, 0.8);
+}
+
+.status-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.status-dot.success { background-color: var(--color-emerald-500); }
+.status-dot.failure { background-color: var(--color-red-500); }
+.status-dot.pending { background-color: var(--color-amber-500); }
+
+.rise-in {
+  animation: rise-in 500ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}

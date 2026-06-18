@@ -1,0 +1,7 @@
+{
+  "name": "keeper-receipt-network",
+  "compatibility_date": "2025-09-02",
+  "compatibility_flags": ["nodejs_compat"],
+  "main": "@tanstack/react-start/server-entry",
+  "assets": { "directory": "dist/client" }
+}
